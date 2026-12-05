@@ -46,11 +46,11 @@ Facebook and Yelp are linked in the header, the footer, and the contact section.
 
 ## Change the big photo at the top
 
-1. Choose a photo of finished work. A wide photo works best.
-2. Name the file exactly `hero.jpg`.
+1. Choose a photo of finished work. A wide photo works best. Keep the chimney and its cap near the top of the picture, because the homepage crops the photo.
+2. Name the file exactly `red-brick-chimney-new-crown-flashing-hero.jpg`.
 3. On GitHub, open the `images` folder.
-4. Click **Add file**, then **Upload files**, and upload your `hero.jpg`. When GitHub asks, replace the old file.
-5. In `index.html`, search for `HERO PHOTO` and rewrite the `alt="..."` text so it describes the new picture.
+4. Click **Add file**, then **Upload files**, and upload that file. When GitHub asks, replace the old file.
+5. In `index.html`, search for `HERO PHOTO` and rewrite the `alt="..."` text so it describes the new picture. Update the same line in the gallery list if that photo is shown there.
 
 ## Add a job photo
 
@@ -193,7 +193,7 @@ A few things were not on the old site or the listings we could check, so they ar
 | `robots.txt` | Tells search engines they may read the site, and where the sitemap is |
 | `css/styles.css` | Colors and layout. Brand colors are at the top. |
 | `js/main.js` | Menu, photo viewer, filters, and the email quote form |
-| `images/hero.jpg` | The big photo at the top |
+| `images/red-brick-chimney-new-crown-flashing-hero.jpg` | The big photo at the top |
 | `images/logo.jpg` | The company logo |
 | `images/gallery/` | Job photos |
 | `fonts/` | Libre Baskerville and Source Sans 3, both under the SIL Open Font License |
