@@ -42,7 +42,7 @@ The lines people notice first:
 
 If you change the phone number or the email, search `index.html` for `837-3313` or `PrestoRestoInc@gmail.com` and update every match. That includes the phone links and the block near the top of the file that starts with `{` (that block is what Google reads). Also update the email address at the top of `js/main.js` if you use the quote form.
 
-Facebook and Yelp are linked in the header, the footer, and the contact section. The same two addresses are in that top block under `sameAs`. To change them, search for `facebook.com/prestoresto`. The Google Business Profile link is not filled in yet. When you have that exact address, add it to the `sameAs` list. There is a note in `index.html` marked `TODO` at that spot.
+Facebook and Yelp are linked in the header, the footer, and the contact section. Find us on Google sits next to them in the footer and the contact section. Those addresses are in the top block under `sameAs`. The Google entry there is the Maps profile (`https://www.google.com/maps?cid=1021283836301388888`). The visible Google link uses the share address `https://share.google/MpVAGBR7ITfAyOBpa`.
 
 ## Change the big photo at the top
 
@@ -172,7 +172,7 @@ Do these once the site is actually opening at https://prestoresto-inc.com/.
 6. When a customer is happy with the work, ask them if they would leave a Google review.
 7. When you finish a job, add the photo to this site (see “Add a job photo” above) and also post it on your Google Business Profile.
 
-The Google Business Profile web address is not stored in the site files yet. When you have that exact link, add it to the `sameAs` list in `index.html`. There is a `TODO` note next to that block.
+The Google Business Profile is already in `sameAs` on every page, as `https://www.google.com/maps?cid=1021283836301388888`. The footer and contact link uses `https://share.google/MpVAGBR7ITfAyOBpa`.
 
 GitHub’s own write-up, if the Pages screen uses different labels: [Managing a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
