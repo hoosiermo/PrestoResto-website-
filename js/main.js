@@ -35,7 +35,7 @@
         }
         event.preventDefault();
         closeNav();
-        target.scrollIntoView();
+        target.scrollIntoView({ block: "start", behavior: "auto" });
         if (history.pushState) history.pushState(null, "", href);
       });
     });
@@ -44,7 +44,6 @@
     });
   }
 
-  var shots = Array.prototype.slice.call(document.querySelectorAll("#gallery .shot"));
   var dialog = document.getElementById("lightbox");
   var lbImg = document.getElementById("lb-img");
   var lbCaption = document.getElementById("lb-caption");
@@ -52,35 +51,68 @@
   var index = 0;
   var lastFocus = null;
 
+  function currentShots() {
+    return Array.prototype.filter.call(document.querySelectorAll("#gallery .shot"), function (shot) {
+      var li = shot.closest("li");
+      return !li || !li.hidden;
+    });
+  }
+
   function show(i) {
-    if (!shots.length || !dialog) return;
-    index = (i + shots.length) % shots.length;
-    var shot = shots[index];
+    var list = currentShots();
+    if (!list.length || !dialog) return;
+    index = (i + list.length) % list.length;
+    var shot = list[index];
     var img = shot.querySelector("img");
-    var caption = shot.querySelector(".shot-caption");
-    var text = "";
-    if (caption) {
-      var clone = caption.cloneNode(true);
-      clone.querySelectorAll(".visually-hidden").forEach(function (el) {
-        el.remove();
-      });
-      text = clone.textContent.replace(/\s+/g, " ").trim();
-    }
+    var text = (img && img.alt) ? img.alt : "";
     lbImg.src = img.getAttribute("src");
     lbImg.alt = text;
     lbCaption.textContent = text;
-    lbCount.textContent = (index + 1) + " of " + shots.length;
+    lbCount.textContent = (index + 1) + " of " + list.length;
     if (!dialog.open) {
       lastFocus = document.activeElement;
       dialog.showModal();
     }
   }
 
-  shots.forEach(function (shot, i) {
+  document.querySelectorAll("#gallery .shot").forEach(function (shot) {
     shot.addEventListener("click", function () {
-      show(i);
+      show(currentShots().indexOf(shot));
     });
   });
+
+  var filters = document.getElementById("gallery-filters");
+  if (filters) {
+    filters.addEventListener("click", function (event) {
+      var btn = event.target.closest("button[data-filter]");
+      if (!btn) return;
+      var name = btn.getAttribute("data-filter");
+      filters.querySelectorAll("button").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll("#gallery > li").forEach(function (li) {
+        li.hidden = name !== "all" && li.getAttribute("data-cat") !== name;
+      });
+      var status = document.getElementById("filter-status");
+      if (status) status.textContent = "Showing " + btn.textContent.replace(/\s+/g, " ").trim().toLowerCase() + " photos.";
+    });
+  }
+
+  var mapBtn = document.getElementById("show-map");
+  if (mapBtn) {
+    mapBtn.addEventListener("click", function () {
+      var frame = document.createElement("iframe");
+      frame.title = "Map of PrestoResto Inc at 497 E Empire Mill Rd, Bloomington, Indiana";
+      frame.src = "https://maps.google.com/maps?q=497%20E%20Empire%20Mill%20Rd%2C%20Bloomington%2C%20IN%2047401&z=16&output=embed";
+      frame.loading = "lazy";
+      frame.referrerPolicy = "no-referrer-when-downgrade";
+      var slot = document.getElementById("map-slot");
+      slot.textContent = "";
+      slot.appendChild(frame);
+    });
+  }
 
   if (dialog) {
     dialog.querySelector(".lb-close").addEventListener("click", function () {

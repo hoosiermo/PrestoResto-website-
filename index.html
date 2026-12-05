@@ -26,7 +26,8 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" href="fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/libre-baskerville-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/hero.jpg" as="image">
+  <link rel="preload" as="image" type="image/webp" href="images/hero-800.webp" media="(max-width: 899px)">
+  <link rel="preload" as="image" type="image/webp" href="images/hero.webp" media="(min-width: 900px)">
   <link rel="stylesheet" href="css/styles.css">
   <!-- TODO: add the Google Business Profile URL to sameAs in the script below when you have that exact link. -->
   <script type="application/ld+json">
@@ -37,11 +38,18 @@
     "alternateName": "PrestoResto",
     "slogan": "Zero magic, just loads of hard work.",
     "description": "Family-owned stonework and masonry restoration company serving Bloomington, Indiana and central Indiana. Chimney repair and restoration, foundation and block work, and custom fireplaces and stonework.",
+    "@id": "https://prestoresto-inc.com/#business",
     "url": "https://prestoresto-inc.com/",
+    "logo": "https://prestoresto-inc.com/images/logo.jpg",
     "image": [
       "https://prestoresto-inc.com/images/logo.jpg",
       "https://prestoresto-inc.com/images/og.jpg"
     ],
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 39.085751,
+      "longitude": -86.536645
+    },
     "telephone": "+1-812-837-3313",
     "email": "PrestoRestoInc@gmail.com",
     "address": {
@@ -52,7 +60,11 @@
       "postalCode": "47401",
       "addressCountry": "US"
     },
-    "areaServed": "Bloomington, Indiana and surrounding areas in central Indiana",
+    "areaServed": [
+      { "@type": "City", "name": "Bloomington" },
+      { "@type": "AdministrativeArea", "name": "Monroe County" },
+      { "@type": "AdministrativeArea", "name": "Central Indiana" }
+    ],
     "hasMap": "https://maps.google.com/?q=497+E+Empire+Mill+Rd,+Bloomington,+IN+47401",
     "paymentAccepted": "Cash, Credit Card, Zelle, Venmo",
     "sameAs": [
@@ -111,7 +123,10 @@
   <header class="site-header">
     <div class="bar">
       <a class="brand" href="#top">
-        <img src="images/logo.jpg" width="900" height="508" alt="PrestoResto">
+        <picture>
+          <source type="image/webp" srcset="images/logo-480.webp">
+          <img src="images/logo-480.jpg" width="480" height="271" alt="PrestoResto">
+        </picture>
       </a>
       <nav id="site-nav" aria-label="Primary">
         <a href="#services">Services</a>
@@ -158,7 +173,10 @@
         describes the new picture.
       -->
       <div class="hero-media">
-        <img src="images/hero.jpg" width="1500" height="1125" alt="Finished fieldstone chimney with a fresh concrete crown, new flashing, and a metal chimney cap" fetchpriority="high">
+        <picture>
+          <source type="image/webp" srcset="images/hero-800.webp 800w, images/hero.webp 1500w" sizes="(min-width: 900px) 58vw, 100vw">
+          <img src="images/hero.jpg" srcset="images/hero-800.jpg 800w, images/hero.jpg 1500w" sizes="(min-width: 900px) 58vw, 100vw" width="1500" height="1125" alt="Finished fieldstone chimney with a fresh concrete crown, new flashing, and a metal chimney cap" fetchpriority="high">
+        </picture>
       </div>
       <div class="hero-copy">
         <div class="hero-copy-inner">
@@ -192,26 +210,47 @@
       <div class="wrap">
         <p class="kicker">Services</p>
         <h2>Chimney, foundation, and stonework</h2>
-        <p class="lede-section">Three kinds of masonry work for homes in Bloomington and central Indiana.</p>
+        <p class="lede-section">Three kinds of masonry work for homes in Bloomington and central Indiana. Each one has its own page.</p>
         <div class="cards">
           <article class="card">
+            <a class="card-photo" href="chimney-repair/">
+              <picture>
+                <source type="image/webp" srcset="images/gallery/stone-chimney-new-crown-1-800.webp 800w, images/gallery/stone-chimney-new-crown-1.webp 1400w" sizes="(min-width: 900px) 340px, 100vw">
+                <img src="images/gallery/stone-chimney-new-crown-1.jpg" srcset="images/gallery/stone-chimney-new-crown-1-800.jpg 800w, images/gallery/stone-chimney-new-crown-1.jpg 1400w" sizes="(min-width: 900px) 340px, 100vw" width="1400" height="1050" alt="Finished fieldstone chimney with a fresh concrete crown and a metal cap" loading="lazy" decoding="async">
+              </picture>
+            </a>
             <p class="card-index" aria-hidden="true">01</p>
             <h3>Chimney repair and restoration</h3>
             <p>Got a leaky, cracked, or unstable chimney? Let us inspect, repair, and restore it, so you can enjoy it for many decades to come.</p>
             <p>Your home’s masonry needs to be maintained and repaired if it is going to last for generations. We will have your chimney restored and ready for the cold winters ahead.</p>
+            <p class="text-link"><a href="chimney-repair/">Chimney repair in Bloomington</a></p>
             <p class="text-link"><a href="tel:+18128373313">Call for a free quote</a></p>
           </article>
           <article class="card">
+            <a class="card-photo" href="foundation-block-repair/">
+              <picture>
+                <source type="image/webp" srcset="images/gallery/cinder-block-foundation-800.webp 800w, images/gallery/cinder-block-foundation.webp 1000w" sizes="(min-width: 900px) 340px, 100vw">
+                <img src="images/gallery/cinder-block-foundation.jpg" srcset="images/gallery/cinder-block-foundation-800.jpg 800w, images/gallery/cinder-block-foundation.jpg 1000w" sizes="(min-width: 900px) 340px, 100vw" width="1000" height="750" alt="New concrete-block foundation walls on a gravel base" loading="lazy" decoding="async">
+              </picture>
+            </a>
             <p class="card-index" aria-hidden="true">02</p>
             <h3>Foundation and block work</h3>
             <p>Whether you are adding on to your existing home or starting fresh with a new build, let us handle the hard work of getting your foundation in the ground.</p>
             <p>Call us for a quote. We are scheduling for 2026.</p>
+            <p class="text-link"><a href="foundation-block-repair/">Foundation and block work in Bloomington</a></p>
             <p class="text-link"><a href="tel:+18128373313">Call for a free quote</a></p>
           </article>
           <article class="card">
+            <a class="card-photo" href="stone-masonry-fireplaces/">
+              <picture>
+                <source type="image/webp" srcset="images/gallery/stacked-stone-fireplace-install-800.webp 800w, images/gallery/stacked-stone-fireplace-install.webp 1400w" sizes="(min-width: 900px) 340px, 100vw">
+                <img src="images/gallery/stacked-stone-fireplace-install.jpg" srcset="images/gallery/stacked-stone-fireplace-install-800.jpg 800w, images/gallery/stacked-stone-fireplace-install.jpg 1400w" sizes="(min-width: 900px) 340px, 100vw" width="1400" height="1867" alt="Stacked-stone fireplace surround with the mantel being set" loading="lazy" decoding="async">
+              </picture>
+            </a>
             <p class="card-index" aria-hidden="true">03</p>
             <h3>Custom fireplaces and stonework</h3>
             <p>Let us design and build your fireplace. Beautiful, lasting stonework for every part of your home — the fireplace of your dreams, on a budget you can live with.</p>
+            <p class="text-link"><a href="stone-masonry-fireplaces/">Fireplaces and stonework in Bloomington</a></p>
             <p class="text-link"><a href="#quote">Request a free quote</a></p>
           </article>
         </div>
@@ -228,7 +267,10 @@
           <p>We proudly serve central Indiana.</p>
         </div>
         <figure class="about-figure">
-          <img src="images/gallery/stone-chimney-new-crown-2.jpg" width="1400" height="1050" alt="Finished fieldstone chimney with a fresh concrete crown and new flashing, seen from another side" loading="lazy">
+          <picture>
+            <source type="image/webp" srcset="images/gallery/stone-chimney-new-crown-2-800.webp 800w, images/gallery/stone-chimney-new-crown-2.webp 1400w" sizes="(min-width: 860px) 42vw, 100vw">
+            <img src="images/gallery/stone-chimney-new-crown-2.jpg" srcset="images/gallery/stone-chimney-new-crown-2-800.jpg 800w, images/gallery/stone-chimney-new-crown-2.jpg 1400w" sizes="(min-width: 860px) 42vw, 100vw" width="1400" height="1050" alt="Finished fieldstone chimney with a fresh concrete crown and new flashing, seen from another side" loading="lazy" decoding="async">
+          </picture>
           <figcaption>A finished fieldstone chimney with a fresh concrete crown and new flashing.</figcaption>
         </figure>
       </div>
@@ -238,50 +280,221 @@
       <div class="wrap">
         <p class="kicker">Our work</p>
         <h2>Recent jobs</h2>
-        <p class="lede-section">A few recent chimney and stone jobs. Tap a photo to see it larger.</p>
+        <p class="lede-section">Recent chimney, foundation, stone, and fireplace jobs. Tap a photo to see it larger.</p>
+        <div class="filters" id="gallery-filters" role="group" aria-label="Filter job photos">
+          <button type="button" class="filter-btn is-on" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="chimneys" aria-pressed="false">Chimneys</button>
+          <button type="button" class="filter-btn" data-filter="stone" aria-pressed="false">Stone &amp; walls</button>
+          <button type="button" class="filter-btn" data-filter="fireplaces" aria-pressed="false">Fireplaces</button>
+          <button type="button" class="filter-btn" data-filter="foundations" aria-pressed="false">Foundations</button>
+        </div>
+        <p id="filter-status" class="visually-hidden" aria-live="polite"></p>
         <!--
           GALLERY PHOTOS
           To add a photo:
-          1. Put the image file in the images/gallery/ folder.
+          1. Put the .jpg in images/gallery/. A matching .webp, and an -800 size of each, keep the page fast.
           2. Copy one entire <li> ... </li> block below.
-          3. Change the file name in src, and rewrite the caption.
+          3. Set data-cat to chimneys, stone, fireplaces, or foundations.
+          4. Change the file name and rewrite the caption.
           Say what is actually in the photo. Do not add a customer name.
         -->
-        <ul class="gallery" id="gallery">
-          <li>
-            <button type="button" class="shot">
-              <img src="images/gallery/stone-chimney-new-crown-1.jpg" width="1400" height="1050" alt="" loading="lazy">
-              <span class="shot-caption"><span class="visually-hidden">Enlarge photo: </span>Finished fieldstone chimney with a fresh concrete crown, new flashing, and a chimney cap.</span>
+                <ul class="gallery" id="gallery">
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Finished fieldstone chimney with a fresh concrete crown, new flashing, and a chimney cap.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/stone-chimney-new-crown-1-800.webp 800w, images/gallery/stone-chimney-new-crown-1.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/stone-chimney-new-crown-1.jpg" srcset="images/gallery/stone-chimney-new-crown-1-800.jpg 800w, images/gallery/stone-chimney-new-crown-1.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1050" alt="Finished fieldstone chimney with a fresh concrete crown, new flashing, and a chimney cap." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Finished fieldstone chimney with a fresh concrete crown, new flashing, and a chimney cap.</span>
             </button>
           </li>
-          <li>
-            <button type="button" class="shot">
-              <img src="images/gallery/stone-chimney-new-crown-2.jpg" width="1400" height="1050" alt="" loading="lazy">
-              <span class="shot-caption"><span class="visually-hidden">Enlarge photo: </span>Another view of a finished fieldstone chimney with a fresh concrete crown and new flashing.</span>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Another view of a finished fieldstone chimney with a fresh concrete crown and new flashing.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/stone-chimney-new-crown-2-800.webp 800w, images/gallery/stone-chimney-new-crown-2.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/stone-chimney-new-crown-2.jpg" srcset="images/gallery/stone-chimney-new-crown-2-800.jpg 800w, images/gallery/stone-chimney-new-crown-2.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1050" alt="Another view of a finished fieldstone chimney with a fresh concrete crown and new flashing." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Another view of a finished fieldstone chimney with a fresh concrete crown and new flashing.</span>
             </button>
           </li>
-          <li>
-            <button type="button" class="shot">
-              <img src="images/gallery/tan-brick-chimney-new-crown-flashing.jpg" width="1300" height="975" alt="" loading="lazy">
-              <span class="shot-caption"><span class="visually-hidden">Enlarge photo: </span>Tan-brick chimney with a new concrete crown and flashing. Scaffolding is up, and a man stands on the roof.</span>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Brick chimney with a concrete crown, a metal cap, and metal flashing.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/brick-chimney-metal-cap-800.webp 800w, images/gallery/brick-chimney-metal-cap.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/brick-chimney-metal-cap.jpg" srcset="images/gallery/brick-chimney-metal-cap-800.jpg 800w, images/gallery/brick-chimney-metal-cap.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1050" alt="Brick chimney with a concrete crown, a metal cap, and metal flashing." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Brick chimney with a concrete crown, a metal cap, and metal flashing.</span>
             </button>
           </li>
-          <li>
-            <button type="button" class="shot">
-              <img class="pos-high" src="images/gallery/tan-brick-chimney-ground-view.jpg" width="1100" height="1467" alt="" loading="lazy">
-              <span class="shot-caption"><span class="visually-hidden">Enlarge photo: </span>Tall tan-brick chimney, seen from the ground.</span>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Painted brick chimney with several metal caps.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/white-brick-chimney-caps-800.webp 800w, images/gallery/white-brick-chimney-caps.webp 1200w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img class="pos-high" src="images/gallery/white-brick-chimney-caps.jpg" srcset="images/gallery/white-brick-chimney-caps-800.jpg 800w, images/gallery/white-brick-chimney-caps.jpg 1200w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1200" height="1600" alt="Painted brick chimney with several metal caps." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Painted brick chimney with several metal caps.</span>
             </button>
           </li>
-          <li>
-            <button type="button" class="shot">
-              <img src="images/gallery/weathered-stone-chimney-before.jpg" width="1300" height="975" alt="" loading="lazy">
-              <span class="shot-caption"><span class="visually-hidden">Enlarge photo: </span>Weathered fieldstone chimney before repair, with tools beside it on the roof.</span>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Dark fieldstone chimney with a metal cap. A ladder stands beside it.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/dark-fieldstone-chimney-cap-800.webp 800w, images/gallery/dark-fieldstone-chimney-cap.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/dark-fieldstone-chimney-cap.jpg" srcset="images/gallery/dark-fieldstone-chimney-cap-800.jpg 800w, images/gallery/dark-fieldstone-chimney-cap.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1050" alt="Dark fieldstone chimney with a metal cap. A ladder stands beside it." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Dark fieldstone chimney with a metal cap. A ladder stands beside it.</span>
             </button>
           </li>
-          <li>
-            <button type="button" class="shot">
-              <img src="images/gallery/block-stone-wall-window.jpg" width="1000" height="710" alt="" loading="lazy">
-              <span class="shot-caption"><span class="visually-hidden">Enlarge photo: </span>Block and stone wall with a newly set window.</span>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Tan-brick chimney with a new concrete crown and flashing. Scaffolding is up, and a man stands on the roof.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/tan-brick-chimney-new-crown-flashing-800.webp 800w, images/gallery/tan-brick-chimney-new-crown-flashing.webp 1300w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/tan-brick-chimney-new-crown-flashing.jpg" srcset="images/gallery/tan-brick-chimney-new-crown-flashing-800.jpg 800w, images/gallery/tan-brick-chimney-new-crown-flashing.jpg 1300w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1300" height="975" alt="Tan-brick chimney with a new concrete crown and flashing. Scaffolding is up, and a man stands on the roof." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Tan-brick chimney with a new concrete crown and flashing. Scaffolding is up, and a man stands on the roof.</span>
+            </button>
+          </li>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Tall tan-brick chimney, seen from the ground.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/tan-brick-chimney-ground-view-800.webp 800w, images/gallery/tan-brick-chimney-ground-view.webp 1100w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img class="pos-high" src="images/gallery/tan-brick-chimney-ground-view.jpg" srcset="images/gallery/tan-brick-chimney-ground-view-800.jpg 800w, images/gallery/tan-brick-chimney-ground-view.jpg 1100w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1100" height="1467" alt="Tall tan-brick chimney, seen from the ground." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Tall tan-brick chimney, seen from the ground.</span>
+            </button>
+          </li>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Tall brick chimney with a concrete crown.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/tall-brick-chimney-crown.webp 480w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img class="pos-high" src="images/gallery/tall-brick-chimney-crown.jpg" srcset="images/gallery/tall-brick-chimney-crown.jpg 480w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="480" height="640" alt="Tall brick chimney with a concrete crown." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Tall brick chimney with a concrete crown.</span>
+            </button>
+          </li>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Brick chimney partway through a rebuild, with scaffold boards around the base.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/brick-chimney-during-rebuild.webp 640w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/brick-chimney-during-rebuild.jpg" srcset="images/gallery/brick-chimney-during-rebuild.jpg 640w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="640" height="480" alt="Brick chimney partway through a rebuild, with scaffold boards around the base." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Brick chimney partway through a rebuild, with scaffold boards around the base.</span>
+            </button>
+          </li>
+          <li data-cat="chimneys">
+            <button type="button" class="shot" aria-label="Enlarge photo: Weathered fieldstone chimney before repair, with tools beside it on the roof.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/weathered-stone-chimney-before-800.webp 800w, images/gallery/weathered-stone-chimney-before.webp 1300w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/weathered-stone-chimney-before.jpg" srcset="images/gallery/weathered-stone-chimney-before-800.jpg 800w, images/gallery/weathered-stone-chimney-before.jpg 1300w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1300" height="975" alt="Weathered fieldstone chimney before repair, with tools beside it on the roof." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Weathered fieldstone chimney before repair, with tools beside it on the roof.</span>
+            </button>
+          </li>
+          <li data-cat="foundations">
+            <button type="button" class="shot" aria-label="Enlarge photo: New concrete-block foundation walls on a gravel base.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/cinder-block-foundation-800.webp 800w, images/gallery/cinder-block-foundation.webp 1000w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/cinder-block-foundation.jpg" srcset="images/gallery/cinder-block-foundation-800.jpg 800w, images/gallery/cinder-block-foundation.jpg 1000w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1000" height="750" alt="New concrete-block foundation walls on a gravel base." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">New concrete-block foundation walls on a gravel base.</span>
+            </button>
+          </li>
+          <li data-cat="foundations">
+            <button type="button" class="shot" aria-label="Enlarge photo: A section of stone wall opened up to repair damaged stone and rotted framing.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/stone-wall-damage-repair-in-progress-800.webp 800w, images/gallery/stone-wall-damage-repair-in-progress.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/stone-wall-damage-repair-in-progress.jpg" srcset="images/gallery/stone-wall-damage-repair-in-progress-800.jpg 800w, images/gallery/stone-wall-damage-repair-in-progress.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="983" alt="A section of stone wall opened up to repair damaged stone and rotted framing." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">A section of stone wall opened up to repair damaged stone and rotted framing.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Split-face block base of a building, with new windows and a door.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/grey-block-building-800.webp 800w, images/gallery/grey-block-building.webp 1000w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/grey-block-building.jpg" srcset="images/gallery/grey-block-building-800.jpg 800w, images/gallery/grey-block-building.jpg 1000w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1000" height="708" alt="Split-face block base of a building, with new windows and a door." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Split-face block base of a building, with new windows and a door.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Block and stone wall with a newly set window.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/block-stone-wall-window-800.webp 800w, images/gallery/block-stone-wall-window.webp 1000w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/block-stone-wall-window.jpg" srcset="images/gallery/block-stone-wall-window-800.jpg 800w, images/gallery/block-stone-wall-window.jpg 1000w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1000" height="710" alt="Block and stone wall with a newly set window." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Block and stone wall with a newly set window.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Fieldstone wall and window during repair. A crew member works from a ladder along the top of the stone.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/stone-wall-repair-window-2-800.webp 800w, images/gallery/stone-wall-repair-window-2.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/stone-wall-repair-window-2.jpg" srcset="images/gallery/stone-wall-repair-window-2-800.jpg 800w, images/gallery/stone-wall-repair-window-2.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1050" alt="Fieldstone wall and window during repair. A crew member works from a ladder along the top of the stone." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Fieldstone wall and window during repair. A crew member works from a ladder along the top of the stone.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Fieldstone house wall and window sill during repair, with a crew member working at the wall.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/stone-wall-repair-window-1-800.webp 800w, images/gallery/stone-wall-repair-window-1.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/stone-wall-repair-window-1.jpg" srcset="images/gallery/stone-wall-repair-window-1-800.jpg 800w, images/gallery/stone-wall-repair-window-1.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1050" alt="Fieldstone house wall and window sill during repair, with a crew member working at the wall." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Fieldstone house wall and window sill during repair, with a crew member working at the wall.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Fieldstone wall beside an entry door during repair.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/stone-wall-repair-entry-800.webp 800w, images/gallery/stone-wall-repair-entry.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/stone-wall-repair-entry.jpg" srcset="images/gallery/stone-wall-repair-entry-800.jpg 800w, images/gallery/stone-wall-repair-entry.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1050" alt="Fieldstone wall beside an entry door during repair." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Fieldstone wall beside an entry door during repair.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Light stacked-stone veneer at a porch corner.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/white-stacked-stone-porch-800.webp 800w, images/gallery/white-stacked-stone-porch.webp 1200w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img class="pos-high" src="images/gallery/white-stacked-stone-porch.jpg" srcset="images/gallery/white-stacked-stone-porch-800.jpg 800w, images/gallery/white-stacked-stone-porch.jpg 1200w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1200" height="1600" alt="Light stacked-stone veneer at a porch corner." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Light stacked-stone veneer at a porch corner.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Dark ledgestone veneer along the base of a porch.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/dark-ledgestone-veneer-800.webp 800w, images/gallery/dark-ledgestone-veneer.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img src="images/gallery/dark-ledgestone-veneer.jpg" srcset="images/gallery/dark-ledgestone-veneer-800.jpg 800w, images/gallery/dark-ledgestone-veneer.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1050" alt="Dark ledgestone veneer along the base of a porch." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Dark ledgestone veneer along the base of a porch.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Brick house with a limestone arched entry and brick steps.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/brick-limestone-arched-entry-800.webp 800w, images/gallery/brick-limestone-arched-entry.webp 1200w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img class="pos-high" src="images/gallery/brick-limestone-arched-entry.jpg" srcset="images/gallery/brick-limestone-arched-entry-800.jpg 800w, images/gallery/brick-limestone-arched-entry.jpg 1200w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1200" height="1600" alt="Brick house with a limestone arched entry and brick steps." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Brick house with a limestone arched entry and brick steps.</span>
+            </button>
+          </li>
+          <li data-cat="stone">
+            <button type="button" class="shot" aria-label="Enlarge photo: Brick steps at an entry door.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/brick-entry-steps.webp 750w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img class="pos-high" src="images/gallery/brick-entry-steps.jpg" srcset="images/gallery/brick-entry-steps.jpg 750w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="750" height="1000" alt="Brick steps at an entry door." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Brick steps at an entry door.</span>
+            </button>
+          </li>
+          <li data-cat="fireplaces">
+            <button type="button" class="shot" aria-label="Enlarge photo: Stacked-stone fireplace surround with the mantel being set. The firebox opening is still covered.">
+              <picture>
+              <source type="image/webp" srcset="images/gallery/stacked-stone-fireplace-install-800.webp 800w, images/gallery/stacked-stone-fireplace-install.webp 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw">
+              <img class="pos-high" src="images/gallery/stacked-stone-fireplace-install.jpg" srcset="images/gallery/stacked-stone-fireplace-install-800.jpg 800w, images/gallery/stacked-stone-fireplace-install.jpg 1400w" sizes="(min-width: 980px) 360px, (min-width: 720px) 50vw, 100vw" width="1400" height="1867" alt="Stacked-stone fireplace surround with the mantel being set. The firebox opening is still covered." loading="lazy" decoding="async">
+            </picture>
+              <span class="shot-caption" aria-hidden="true">Stacked-stone fireplace surround with the mantel being set. The firebox opening is still covered.</span>
             </button>
           </li>
         </ul>
@@ -322,7 +535,7 @@
         <div class="detail-grid">
           <article class="detail" id="service-area">
             <h3>Service area</h3>
-            <p>We serve Bloomington, Indiana, and the surrounding areas. PrestoResto is a family-owned company proudly serving central Indiana.</p>
+            <p>We are based in Bloomington, in Monroe County. We serve Bloomington and the surrounding area, and we proudly serve central Indiana.</p>
           </article>
           <article class="detail" id="hours">
             <h3>Hours</h3>
@@ -350,6 +563,28 @@
             </ul>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="questions">
+      <div class="wrap">
+        <p class="kicker">Questions</p>
+        <h2>A few things people ask</h2>
+        <div class="faq-list">
+          <article>
+            <h3>How do I ask for a free quote?</h3>
+            <p>Call or text (812) 837-3313, or use the form on this page. Quotes are free.</p>
+          </article>
+          <article>
+            <h3>Where do you work?</h3>
+            <p>We are based in Bloomington, Monroe County, and we serve Bloomington and the surrounding area in central Indiana.</p>
+          </article>
+          <article>
+            <h3>When are you open?</h3>
+            <p>Monday through Saturday, 7:00 AM to 7:00 PM. Sunday we are closed.</p>
+          </article>
+        </div>
+        <p><a href="faq/">Read all the questions</a></p>
       </div>
     </section>
 
@@ -395,8 +630,8 @@
             </ul>
             <div class="map-card">
               <h3>Map</h3>
-              <div class="map-wrap">
-                <iframe title="Map of PrestoResto Inc at 497 E Empire Mill Rd, Bloomington, Indiana" src="https://maps.google.com/maps?q=497%20E%20Empire%20Mill%20Rd%2C%20Bloomington%2C%20IN%2047401&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="map-wrap" id="map-slot">
+                <button type="button" class="btn btn-outline" id="show-map">Show the map</button>
               </div>
               <p class="form-help"><a href="https://maps.google.com/?q=497+E+Empire+Mill+Rd,+Bloomington,+IN+47401" target="_blank" rel="noopener noreferrer">Open this address in Google Maps</a></p>
             </div>
@@ -458,7 +693,10 @@
   <footer class="site-footer">
     <div class="wrap">
       <a class="footer-logo" href="#top">
-        <img src="images/logo.jpg" width="900" height="508" alt="PrestoResto">
+        <picture>
+          <source type="image/webp" srcset="images/logo-480.webp">
+          <img src="images/logo-480.jpg" width="480" height="271" alt="PrestoResto">
+        </picture>
       </a>
       <p class="tagline">Zero magic, just loads of hard work.</p>
       <ul class="footer-links">
@@ -467,6 +705,10 @@
         <li><a href="#hours">Hours</a></li>
         <li><a href="#service-area">Service area</a></li>
         <li><a href="#quote">Free quote</a></li>
+        <li><a href="chimney-repair/">Chimney repair</a></li>
+        <li><a href="foundation-block-repair/">Foundation and block</a></li>
+        <li><a href="stone-masonry-fireplaces/">Fireplaces and stonework</a></li>
+        <li><a href="faq/">Questions</a></li>
       </ul>
       <div class="social social-footer">
         <a href="https://www.facebook.com/prestoresto" target="_blank" rel="noopener noreferrer">
