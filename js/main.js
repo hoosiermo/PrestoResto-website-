@@ -166,7 +166,7 @@
       window.location.href = "thanks/";
     }).catch(function () {
       if (status) {
-        status.textContent = "Sending you on to finish the request. If nothing happens, email PrestoRestoInc@gmail.com or call (812) 837-3313.";
+        status.textContent = "Sending you on to finish the request. If nothing happens, email PrestoRestoInc@gmail.com or call (317) 516-8931.";
       }
       if (button) button.disabled = false;
       form.submit();

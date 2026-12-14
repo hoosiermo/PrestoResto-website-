@@ -40,7 +40,7 @@ The lines people notice first:
 - The About section
 - Hours, payments, phone, email, and address
 
-If you change the phone number or the email, search `index.html` for `837-3313` or `PrestoRestoInc@gmail.com` and update every match. That includes the phone links and the block near the top of the file that starts with `{` (that block is what Google reads). Also update the email address at the top of `js/main.js` if you use the quote form.
+If you change the phone number or the email, search `index.html` for `516-8931` or `PrestoRestoInc@gmail.com` and update every match. That includes the phone links and the block near the top of the file that starts with `{` (that block is what Google reads). Also update the email address at the top of `js/main.js` if you use the quote form.
 
 Facebook and Yelp are linked in the header, the footer, and the contact section. Find us on Google sits next to them in the footer and the contact section. Those addresses are in the top block under `sameAs`. The Google entry there is the Maps profile (`https://www.google.com/maps?cid=1021283836301388888`). The visible Google link uses the share address `https://share.google/MpVAGBR7ITfAyOBpa`.
 
@@ -88,7 +88,7 @@ Clicking a photo opens it larger. That viewer reads whatever photos are in the l
 
 ## Free-quote form
 
-The form sends the request to PrestoRestoInc@gmail.com through [FormSubmit](https://formsubmit.co). It does not store messages on the website. Call and Text buttons still use (812) 837-3313, and that email address is still written under the form.
+The form sends the request to PrestoRestoInc@gmail.com through [FormSubmit](https://formsubmit.co). It does not store messages on the website. Call and Text buttons still use (317) 516-8931, and that email address is still written under the form.
 
 The first real submission sends a one-time activation email to PrestoRestoInc@gmail.com. Open that email and click the confirmation link. Until you do, FormSubmit holds the requests. After you confirm, new requests arrive in that inbox, and you can reply to the visitor’s email address.
 
@@ -159,7 +159,7 @@ Do these once the site is actually opening at https://prestoresto-inc.com/.
 2. In Search Console, submit the sitemap: `https://prestoresto-inc.com/sitemap.xml`
 3. Open [Bing Webmaster Tools](https://www.bing.com/webmasters) and do the same: add the site, verify it, and submit that same sitemap.
 4. On your Google Business Profile, on Yelp, on HomeGuide, and on any other listing, set the website to `https://prestoresto-inc.com`.
-5. Keep the name, address, and phone identical everywhere: PrestoResto Inc, 497 E Empire Mill Rd, Bloomington, IN 47401, (812) 837-3313.
+5. Keep the name, address, and phone identical everywhere: PrestoResto Inc, 497 E Empire Mill Rd, Bloomington, IN 47401, (317) 516-8931.
 6. When a customer is happy with the work, ask them if they would leave a Google review.
 7. When you finish a job, add the photo to this site (see “Add a job photo” above) and also post it on your Google Business Profile.
 
