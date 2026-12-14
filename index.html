@@ -691,11 +691,15 @@
             <p class="req-note">* Indicates required fields</p>
             <!--
               QUOTE FORM
-              This form opens the visitor's email app (mailto). To switch
-              to a hosted form later, see the README, then change the
-              action below and remove the quote-form code in js/main.js.
+              Posts to FormSubmit, which emails PrestoRestoInc@gmail.com.
+              The first real submission sends Michael an activation email
+              that he must click once. See the README.
             -->
-            <form id="quote-form" action="mailto:PrestoRestoInc@gmail.com" method="post" enctype="text/plain">
+            <form id="quote-form" action="https://formsubmit.co/PrestoRestoInc@gmail.com" method="post">
+              <input type="hidden" name="_subject" value="New quote request from prestoresto-inc.com">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_next" value="https://prestoresto-inc.com/thanks/">
+              <input class="visually-hidden" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="field">
                 <label for="quote-name">Name <span class="req" aria-hidden="true">*</span></label>
                 <input id="quote-name" name="name" type="text" autocomplete="name" required>
@@ -726,9 +730,9 @@
                 <label for="quote-message">Message <span class="req" aria-hidden="true">*</span></label>
                 <textarea id="quote-message" name="message" required></textarea>
               </div>
-              <button class="btn btn-maroon" type="submit">Email my free-quote request</button>
+              <button class="btn btn-maroon" type="submit">Send my free-quote request</button>
               <p id="form-status" class="form-status" role="status"></p>
-              <p class="form-help">This opens your email app with the message filled in, addressed to PrestoRestoInc@gmail.com. You still send it from that app.</p>
+              <p class="form-help">This sends your request to PrestoRestoInc@gmail.com. If it does not go through, email that address or call <a href="tel:+18128373313">(812) 837-3313</a>.</p>
             </form>
             <noscript>
               <p>Email <a href="mailto:PrestoRestoInc@gmail.com">PrestoRestoInc@gmail.com</a> or call <a href="tel:+18128373313">(812) 837-3313</a>.</p>

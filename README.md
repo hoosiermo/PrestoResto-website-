@@ -88,20 +88,11 @@ Clicking a photo opens it larger. That viewer reads whatever photos are in the l
 
 ## Free-quote form
 
-The form does not store messages on the website. When a visitor taps **Email my free-quote request**, their own email app opens with a message already addressed to PrestoRestoInc@gmail.com. They still have to tap Send.
+The form sends the request to PrestoRestoInc@gmail.com through [FormSubmit](https://formsubmit.co). It does not store messages on the website. Call and Text buttons still use (812) 837-3313, and that email address is still written under the form.
 
-Call and Text buttons use (812) 837-3313.
+The first real submission sends a one-time activation email to PrestoRestoInc@gmail.com. Open that email and click the confirmation link. Until you do, FormSubmit holds the requests. After you confirm, new requests arrive in that inbox, and you can reply to the visitor’s email address.
 
-### Using a form service later (optional)
-
-If you want the form to send mail without opening the visitor’s email app, a form host such as [Formspree](https://formspree.io) can do that. None is set up now, and you do not need one.
-
-1. Create an account with the form service and point it at PrestoRestoInc@gmail.com. They will give you a form address that looks like `https://formspree.io/f/xxxxxxxx`.
-2. In `index.html`, find `<form id="quote-form"`.
-3. Replace `action="mailto:PrestoRestoInc@gmail.com"` with the address they gave you.
-4. Leave `method="post"` and delete `enctype="text/plain"`.
-5. In `js/main.js`, delete the quote-form section at the bottom (from `var form = document.getElementById("quote-form");` to the end of that block). If you leave it, the page will still try to open an email app.
-6. You can then change the note under the button. The old site’s thank-you line was: “Thank you! We will get back to you as soon as possible.”
+With JavaScript on, the page sends the form and then opens the thank-you page at `/thanks/`. With JavaScript off, the browser posts the form itself. FormSubmit may show a short check for spam, then send the visitor to the same thank-you page.
 
 ## Connect prestoresto-inc.com and www (Cloudflare)
 

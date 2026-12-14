@@ -1,11 +1,10 @@
 /* PrestoResto site scripts.
    Photos are listed in index.html (search for GALLERY PHOTOS).
-   The quote form opens the visitor's email app. It does not save
-   anything on the website. See the README to use a form service later.
+   The quote form posts to FormSubmit, which emails
+   PrestoRestoInc@gmail.com. Without JavaScript the form still posts.
 */
 
 (function () {
-  var QUOTE_EMAIL = "PrestoRestoInc@gmail.com";
 
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
@@ -139,43 +138,38 @@
   }
 
   var form = document.getElementById("quote-form");
-  if (!form) return;
+  if (!form || !window.fetch) return;
 
   form.addEventListener("submit", function (event) {
+    var honey = form.querySelector("[name='_honey']");
+    if (honey && honey.value) {
+      event.preventDefault();
+      return;
+    }
     event.preventDefault();
-    var data = new FormData(form);
-
-    function line(value) {
-      return String(value || "").replace(/[\r\n]+/g, " ").trim();
-    }
-
-    var name = line(data.get("name"));
-    var phone = line(data.get("phone"));
-    var email = line(data.get("email"));
-    var service = line(data.get("service"));
-    var location = line(data.get("location"));
-    var message = String(data.get("message") || "").trim();
-    var subject = "Free quote request from " + name.slice(0, 80);
-    var body = [
-      "Free quote request from the PrestoResto website",
-      "",
-      "Name: " + name,
-      "Phone: " + phone,
-      "Email: " + email,
-      "Service: " + service,
-      "Job location: " + (location || "(not given)"),
-      "",
-      message
-    ].join("\r\n");
-
-    var href = "mailto:" + QUOTE_EMAIL
-      + "?subject=" + encodeURIComponent(subject)
-      + "&body=" + encodeURIComponent(body);
-
     var status = document.getElementById("form-status");
-    if (status) {
-      status.textContent = "Your email app should open with this note ready to send to PrestoResto Inc. If nothing opens, call or text (812) 837-3313.";
-    }
-    window.location.href = href;
+    var button = form.querySelector("[type='submit']");
+    if (button) button.disabled = true;
+    if (status) status.textContent = "Sending your request…";
+
+    fetch("https://formsubmit.co/ajax/PrestoRestoInc@gmail.com", {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" }
+    }).then(function (res) {
+      if (!res.ok) throw new Error("FormSubmit did not accept the request");
+      return res.json();
+    }).then(function (data) {
+      if (data && (data.success === false || data.success === "false")) {
+        throw new Error("FormSubmit rejected the request");
+      }
+      window.location.href = "thanks/";
+    }).catch(function () {
+      if (status) {
+        status.textContent = "Sending you on to finish the request. If nothing happens, email PrestoRestoInc@gmail.com or call (812) 837-3313.";
+      }
+      if (button) button.disabled = false;
+      form.submit();
+    });
   });
 })();
